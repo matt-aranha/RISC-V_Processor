@@ -1,3 +1,5 @@
+`timescale 1ns / 1ps
+
 module extend (
     input wire [31:7] Instr,
     input wire [2:0]  ImmSrc,

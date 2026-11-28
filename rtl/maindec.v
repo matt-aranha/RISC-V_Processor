@@ -1,3 +1,5 @@
+`timescale 1ns / 1ps
+
 module maindec (
     input wire  [6:0] op,
     output wire [1:0] ResultSrc,

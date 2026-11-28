@@ -1,3 +1,5 @@
+`timescale 1ns / 1ps
+
 module regfile (
     input wire         CLK,
     input wire         WE3,

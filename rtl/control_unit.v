@@ -1,3 +1,5 @@
+`timescale 1ns / 1ps
+
 module control_unit (
     input  wire [6:0] op,
     input  wire [2:0] funct3,
