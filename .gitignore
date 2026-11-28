@@ -1,0 +1,64 @@
+# ==========================================
+# Simulação e Formas de Onda (GTKWave)
+# ==========================================
+*.vcd
+*.fst
+*.lxt
+*.lxt2
+*.ghw
+
+# Icarus Verilog & Verilator
+*.vvp
+*.out
+obj_dir/
+
+# ==========================================
+# Compilação de Firmware RISC-V (C / Assembly)
+# ==========================================
+*.o
+*.elf
+*.bin
+*.hex
+*.coe
+*.mif
+*.map
+*.dump
+*.lst
+
+# ==========================================
+# Ferramentas de Síntese FPGA (Vivado / Quartus)
+# ==========================================
+# Xilinx Vivado
+*.jou
+*.log
+*.str
+*.hw/
+*.ip_user_files/
+*.runs/
+*.cache/
+*.sim/
+*.gen/
+*.xpr
+*.bit
+
+# Intel Quartus
+db/
+incremental_db/
+output_files/
+simulation/
+*.qws
+*.sof
+*.pof
+*.rpt
+*.summary
+*.smsg
+*.pin
+
+# ==========================================
+# Sistema Operacional e Editores
+# ==========================================
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp
+*~
