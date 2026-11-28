@@ -7,7 +7,7 @@ module alu (
     );  // Portas
 
     // Flag Zero: Ativada (1) sempre que o resultado for == 0.
-    assign Zero = (ALUControl == 32'b0);
+    assign Zero = (ALUResult == 32'b0);
 
     // MUX das Operações:
     always @(*) begin
@@ -21,7 +21,7 @@ module alu (
             4'b0110: ALUResult = SrcA >> SrcB[4:0];                                     // Shift Right Lógico (srl, srli). 
             4'b0111: ALUResult = $signed(SrcA) >>> SrcB[4:0];                           // Shift Left Aritmético (sra, srai). 
             4'b1000: ALUResult = SrcA | SrcB;                                           // OR (or, ori).
-            4'b1001: ALUResult = Src & SrcB;                                            // AND (and, andi).
+            4'b1001: ALUResult = SrcA & SrcB;                                            // AND (and, andi).
             default: ALUResult = 32'b0;
         endcase
     end
