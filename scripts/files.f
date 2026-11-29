@@ -1,0 +1,12 @@
+C:\Users\rocha\OneDrive\Documentos\Projetos\RISC-V_Processor\rtl\alu.v
+C:\Users\rocha\OneDrive\Documentos\Projetos\RISC-V_Processor\rtl\aludec.v
+C:\Users\rocha\OneDrive\Documentos\Projetos\RISC-V_Processor\rtl\control_unit.v
+C:\Users\rocha\OneDrive\Documentos\Projetos\RISC-V_Processor\rtl\datapath_blocks.v
+C:\Users\rocha\OneDrive\Documentos\Projetos\RISC-V_Processor\rtl\datapath.v
+C:\Users\rocha\OneDrive\Documentos\Projetos\RISC-V_Processor\rtl\dmem.v
+C:\Users\rocha\OneDrive\Documentos\Projetos\RISC-V_Processor\rtl\extend.v
+C:\Users\rocha\OneDrive\Documentos\Projetos\RISC-V_Processor\rtl\imem.v
+C:\Users\rocha\OneDrive\Documentos\Projetos\RISC-V_Processor\rtl\maindec.v
+C:\Users\rocha\OneDrive\Documentos\Projetos\RISC-V_Processor\rtl\regfile.v
+C:\Users\rocha\OneDrive\Documentos\Projetos\RISC-V_Processor\rtl\riscv_single_cycle.v
+C:\Users\rocha\OneDrive\Documentos\Projetos\RISC-V_Processor\rtl\top.v
