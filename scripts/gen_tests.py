@@ -1,5 +1,7 @@
 import struct
 
+DEPTH = 256   # deve ser igual ao DEPTH da imem
+
 def reg(r):
     return int(r.replace('x', ''))
 
@@ -78,6 +80,8 @@ class Asm:
         with open(path, 'w') as f:
             for w in self.insts:
                 f.write(f"{w:08x}\n")
+            for _ in range(DEPTH - len(self.insts)):   # completa com NOP (addi x0,x0,0)
+                f.write("00000013\n")
         print(f"Gerado {path} ({len(self.insts)} instrucoes)")
 
 # --- SUITE 1: ALU, Shifts, U-Type e Memória (lb/lbu/lh/lhu/lw/sb/sh/sw) ---
@@ -146,26 +150,26 @@ s1.branch(0x1, 3, 4, 'fail')
 # 5. Memória (sw, lw, lb, lbu, lh, lhu, sb, sh)
 s1.li(1, 0x89ABCDEF)
 s1.add(enc_s(0x40, 1, 0, 0x2))           # sw x1, 0x40(x0)
-s1.add(enc_i(0x40, 0, 0x2, 2))           # lw x2, 0x40(x0)
+s1.add(enc_i(0x40, 0, 0x2, 2, 0x03))           # lw x2, 0x40(x0)
 s1.add(enc_i(10, 0, 0x0, 30))
 s1.branch(0x1, 1, 2, 'fail')
 
-s1.add(enc_i(0x43, 0, 0x0, 2))           # lb x2, 0x43(x0) -> 0xFFFFFF89
+s1.add(enc_i(0x43, 0, 0x0, 2, 0x03))           # lb x2, 0x43(x0) -> 0xFFFFFF89
 s1.li(3, 0xFFFFFF89)
 s1.add(enc_i(11, 0, 0x0, 30))
 s1.branch(0x1, 2, 3, 'fail')
 
-s1.add(enc_i(0x43, 0, 0x4, 2))           # lbu x2, 0x43(x0) -> 0x00000089
+s1.add(enc_i(0x43, 0, 0x4, 2, 0x03))           # lbu x2, 0x43(x0) -> 0x00000089
 s1.li(3, 0x00000089)
 s1.add(enc_i(12, 0, 0x0, 30))
 s1.branch(0x1, 2, 3, 'fail')
 
-s1.add(enc_i(0x42, 0, 0x1, 2))           # lh x2, 0x42(x0) -> 0xFFFF89AB
+s1.add(enc_i(0x42, 0, 0x1, 2, 0x03))           # lh x2, 0x42(x0) -> 0xFFFF89AB
 s1.li(3, 0xFFFF89AB)
 s1.add(enc_i(13, 0, 0x0, 30))
 s1.branch(0x1, 2, 3, 'fail')
 
-s1.add(enc_i(0x42, 0, 0x5, 2))           # lhu x2, 0x42(x0) -> 0x000089AB
+s1.add(enc_i(0x42, 0, 0x5, 2, 0x03))           # lhu x2, 0x42(x0) -> 0x000089AB
 s1.li(3, 0x000089AB)
 s1.add(enc_i(14, 0, 0x0, 30))
 s1.branch(0x1, 2, 3, 'fail')
@@ -174,7 +178,7 @@ s1.add(enc_i(0x55, 0, 0x0, 2))
 s1.add(enc_s(0x41, 2, 0, 0x0))           # sb 0x55 em 0x41
 s1.li(2, 0x1234)
 s1.add(enc_s(0x40, 2, 0, 0x1))           # sh 0x1234 em 0x40 -> palavra vira 0x89AB1234
-s1.add(enc_i(0x40, 0, 0x2, 2))           # lw x2, 0x40(x0)
+s1.add(enc_i(0x40, 0, 0x2, 2, 0x03))           # lw x2, 0x40(x0)
 s1.li(3, 0x89AB1234)
 s1.add(enc_i(15, 0, 0x0, 30))
 s1.branch(0x1, 2, 3, 'fail')
@@ -185,7 +189,7 @@ s1.add(enc_s(0xFC, 1, 0, 0x2))
 s1.jal(0, 'done')
 
 s1.label('fail')
-s1.add(enc_s(0xFC, 30, 0, 0x2))
+s1.add(enc_s(0xF8, 30, 0, 0x2))
 
 s1.label('done')
 s1.jal(0, 'done')
@@ -243,7 +247,7 @@ s2.jal(4, 'subrotina')
 s2.jal(0, 'fail')                        # Não deve executar
 
 s2.label('subrotina')
-s2.add(enc_i(4, 4, 0x0, 5))              # x5 = x4 + 4 (endereço após o jal fail)
+s2.add(enc_i(12, 4, 0x0, 5))             # x5 = x4 + 12 -> 0x84 (instrução após o jalr da rotina)
 s2.add(enc_i(0, 5, 0x0, 4, 0x67))        # jalr x4, 0(x5)
 
 s2.add(enc_i(0x777, 0, 0x0, 1))
@@ -251,8 +255,42 @@ s2.add(enc_s(0xFC, 1, 0, 0x2))
 s2.jal(0, 'done')
 
 s2.label('fail')
-s2.add(enc_s(0xFC, 30, 0, 0x2))
+s2.add(enc_s(0xF8, 30, 0, 0x2))
 
 s2.label('done')
 s2.jal(0, 'done')
 s2.build('sw/test_rv32i_ctrl.hex')
+
+# --- SUITE 3: JALR com rd == rs1 e bit 0 do alvo ---
+s3 = Asm()
+s3.add(enc_i(1, 0, 0x0, 30))             # 0x00 x30 = 1
+s3.add(enc_i(0x10, 0, 0x0, 1))           # 0x04 x1 = 0x10 (alvo)
+s3.add(enc_i(0, 1, 0x0, 1, 0x67))        # 0x08 jalr x1, 0(x1)  (rd == rs1) -> pula p/ 0x10, x1 = 0x0C
+s3.jal(0, 'fail')                        # 0x0C não deve executar
+s3.label('tgt1')                         # 0x10
+assert s3.labels['tgt1'] == 0x10
+s3.add(enc_i(0x0C, 0, 0x0, 2))           # x2 = 0x0C (link esperado)
+s3.branch(0x1, 1, 2, 'fail')             # bne x1, x2, fail
+
+s3.add(enc_i(2, 0, 0x0, 30))             # 0x18 x30 = 2
+s3.add(enc_i(0x29, 0, 0x0, 1))           # 0x1C x1 = 0x29 (alvo com bit 0 = 1)
+s3.add(enc_i(0, 1, 0x0, 3, 0x67))        # 0x20 jalr x3, 0(x1) -> deve ir p/ 0x28 (bit 0 zerado); x3 = 0x24
+s3.jal(0, 'fail')                        # 0x24 não deve executar
+s3.label('tgt2')                         # 0x28
+assert s3.labels['tgt2'] == 0x28
+s3.add(enc_u(0, 4, 0x17))                # auipc x4, 0 -> x4 = PC (deve ser 0x28, não 0x29)
+s3.add(enc_i(0x24, 0, 0x0, 2))           # x2 = 0x24 (link esperado)
+s3.branch(0x1, 3, 2, 'fail')             # bne x3, x2, fail
+s3.add(enc_i(0x28, 0, 0x0, 2))           # x2 = 0x28
+s3.branch(0x1, 4, 2, 'fail')             # bne x4, x2, fail
+
+s3.add(enc_i(0x777, 0, 0x0, 1))
+s3.add(enc_s(0xFC, 1, 0, 0x2))
+s3.jal(0, 'done')
+
+s3.label('fail')
+s3.add(enc_s(0xF8, 30, 0, 0x2))
+
+s3.label('done')
+s3.jal(0, 'done')
+s3.build('sw/test_rv32i_jalr.hex')
