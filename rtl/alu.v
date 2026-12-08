@@ -21,7 +21,7 @@ module alu (
             4'b0100: ALUResult = (SrcA < SrcB) ? 32'd1 : 32'd0;                         // Set Less Than sem sinal (sltu, sltiu, bltu, bgeu).
             4'b0101: ALUResult = SrcA ^ SrcB;                                           // XOR (xor, xori) 
             4'b0110: ALUResult = SrcA >> SrcB[4:0];                                     // Shift Right Lógico (srl, srli). 
-            4'b0111: ALUResult = $signed(SrcA) >>> SrcB[4:0];                           // Shift Left Aritmético (sra, srai). 
+            4'b0111: ALUResult = $signed(SrcA) >>> SrcB[4:0];                           // Shift Right Aritmético (sra, srai). 
             4'b1000: ALUResult = SrcA | SrcB;                                           // OR (or, ori).
             4'b1001: ALUResult = SrcA & SrcB;                                           // AND (and, andi).
             default: ALUResult = 32'b0;
