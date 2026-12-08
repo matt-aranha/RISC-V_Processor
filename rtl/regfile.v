@@ -23,8 +23,8 @@ module regfile (
         end
     end
 
-    // Escrita síncrona no RegFile durante a borda de descida do clock
-    always @(negedge CLK) begin
+    // Escrita síncrona no RegFile na borda de subida do clock
+    always @(posedge CLK) begin
         if (WE3 && (A3 != 5'b0)) begin      // Se WE = 1 e o reg de destino não for o x0, então escreve WD3 em A3.
             rf[A3] <= WD3;
         end
