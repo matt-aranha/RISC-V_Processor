@@ -48,7 +48,7 @@ module datapath (
     mux3 #(32) pcmux (
         .d0(PCPlus4),
         .d1(PCTarget),
-        .d2(ALUResult),
+        .d2({ALUResult[31:1], 1'b0}),   // JALR: (rs1+imm) & ~1
         .s(PCSrc),
         .y(PCNext)
     );
