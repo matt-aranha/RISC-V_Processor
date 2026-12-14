@@ -3,7 +3,7 @@
 // Executa sw/sierpinski.hex no processador de ciclo unico.
 //   - Escrita de 1 byte em 0x10000000 -> caractere (putchar): impresso no console e em sim/sierpinski_out.txt
 //   - Escrita em 0x10000004           -> parada: imprime estatisticas e termina
-module sierpinski_tb;
+module tb_int_sierpinski;
 
     reg         CLK;
     reg         reset;
@@ -24,7 +24,7 @@ module sierpinski_tb;
 
     initial begin
         $dumpfile("sim/sierpinski.vcd");
-        $dumpvars(0, sierpinski_tb);
+        $dumpvars(0, tb_int_sierpinski);
         fd     = $fopen("sim/sierpinski_out.txt", "w");
         CLK    = 0;
         reset  = 1;

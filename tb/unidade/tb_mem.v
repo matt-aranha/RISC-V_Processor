@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
 
-module mem_tb;
+module tb_mem;
 
     reg         CLK;
     reg         WE;
@@ -33,7 +33,7 @@ module mem_tb;
 
     initial begin
         $dumpfile("sim/mem_wave.vcd");
-        $dumpvars(0, mem_tb);
+        $dumpvars(0, tb_mem);
 
         $display("=== INICIANDO TESTBENCH DAS MEMORIAS (IMEM & DMEM) ===");
 

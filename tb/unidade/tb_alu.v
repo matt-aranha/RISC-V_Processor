@@ -1,6 +1,6 @@
 `timescale  1ns/1ps
 
-module alu_tb;
+module tb_alu;
 
     // Entradas do DUT.
     reg [31:0] SrcA;
@@ -47,7 +47,7 @@ module alu_tb;
     initial begin
         // Configuração de dump de formas de onda para o GTKWave.
         $dumpfile("sim/alu_wave.vcd");
-        $dumpvars(0, alu_tb);
+        $dumpvars(0, tb_alu);
 
         $display("=== INICIANDO TESTBENCH DA ALU RV32I ===");
 

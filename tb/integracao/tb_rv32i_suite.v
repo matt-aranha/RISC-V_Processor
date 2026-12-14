@@ -3,7 +3,7 @@
 // Convenção dos programas de teste (ver scripts/gen_tests.py):
 //   SUCESSO -> sw 0x777 em 0xFC
 //   FALHA   -> sw x30 (numero do sub-teste) em 0xF8
-module rv32i_suite_tb;
+module tb_rv32i_suite;
 
     reg CLK;
     reg reset;
@@ -35,7 +35,7 @@ module rv32i_suite_tb;
 
     initial begin
         $dumpfile("sim/rv32i_full_suite.vcd");
-        $dumpvars(0, rv32i_suite_tb);
+        $dumpvars(0, tb_rv32i_suite);
 
         $display("=== INICIANDO SUITE COMPLETA DE VERIFICACAO RV32I ===");
         CLK    = 0;
