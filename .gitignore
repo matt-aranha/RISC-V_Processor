@@ -18,17 +18,17 @@ obj_dir/
 *.o
 *.elf
 *.bin
-*.hex
 *.coe
 *.mif
 *.map
 *.dump
 *.lst
+# .hex gerados por scripts/gen_tests.py (os demais .hex em sw/ são versionados)
+sw/test_rv32i_*.hex
 
 # ==========================================
-# Ferramentas de Síntese FPGA (Vivado / Quartus)
+# Ferramentas de Síntese FPGA (Quartus)
 # ==========================================
-# Xilinx Vivado
 *.jou
 *.log
 *.str
@@ -40,6 +40,12 @@ obj_dir/
 *.gen/
 *.xpr
 *.bit
+*.done
+*.jdi
+*.sld
+*.eqn
+qdb/
+tmp-clearbox/
 
 # Intel Quartus
 db/
@@ -62,3 +68,14 @@ Thumbs.db
 .vscode/
 *.swp
 *~
+
+# ==========================================
+# Programa Recursivo
+# ==========================================
+# Saídas de simulação
+sim/*
+!sim/.gitkeep
+
+# Python / Windows
+__pycache__/
+desktop.ini

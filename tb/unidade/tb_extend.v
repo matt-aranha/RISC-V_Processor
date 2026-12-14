@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
 
-module extend_tb;
+module tb_extend;
 
     // Entradas do DUT.
     reg  [31:0] Instr_full;     // Palavra completa de 32 bits. Pegaremos somente [31:7].
@@ -40,7 +40,7 @@ module extend_tb;
 
     initial begin
         $dumpfile("sim/extend_wave.vcd");
-        $dumpvars(0, extend_tb);
+        $dumpvars(0, tb_extend);
 
         $display("=== INICIANDO TESTBENCH DO EXTENSOR DE SINAL (RV32I) ===");
 

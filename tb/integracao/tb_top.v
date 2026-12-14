@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
 
-module top_tb;
+module tb_top;
 
     reg         CLK;
     reg         reset;
@@ -23,7 +23,7 @@ module top_tb;
 
     initial begin
         $dumpfile("sim/riscv_single_wave.vcd");
-        $dumpvars(0, top_tb);
+        $dumpvars(0, tb_top);
 
         $display("=== INICIANDO SIMULACAO DO PROCESSADOR RV32I CICLO UNICO ===");
 

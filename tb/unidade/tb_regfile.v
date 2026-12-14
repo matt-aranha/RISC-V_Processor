@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
 
-module regfile_tb;
+module tb_regfile;
 
     // Entradas do DUT
     reg         CLK;
@@ -31,7 +31,7 @@ module regfile_tb;
 
     initial begin
         $dumpfile("sim/regfile_wave.vcd");
-        $dumpvars(0, regfile_tb);
+        $dumpvars(0, tb_regfile);
 
         $display("=== INICIANDO TESTBENCH DO REGISTER FILE RV32I ===");
 

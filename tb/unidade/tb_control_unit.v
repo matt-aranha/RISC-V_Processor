@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
 
-module control_unit_tb;
+module tb_control_unit;
 
     reg  [6:0] op;
     reg  [2:0] funct3;
@@ -35,7 +35,7 @@ module control_unit_tb;
 
     initial begin
         $dumpfile("sim/control_wave.vcd");
-        $dumpvars(0, control_unit_tb);
+        $dumpvars(0, tb_control_unit);
 
         $display("=== INICIANDO TESTBENCH DA CONTROL UNIT RV32I ===");
 
